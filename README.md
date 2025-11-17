@@ -28,7 +28,6 @@ You **must** follow these 5 steps to get the custom UI working.
 Go to the VS Code Extensions sidebar and install the **"Custom CSS and JS Loader"** extension.
 
 ### 2. Install This Extension
-* Go to the [Releases page](https://github.com/your-username/your-repo-name/releases) of this repository. *(<-- Change this link)*
 * Download the latest `.vsix` file.
 * Go to the Extensions sidebar in VS Code, click the `...` at the top, and select **"Install from VSIX..."**.
 * Find and select the `.vsix` file you just downloaded.
