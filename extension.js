@@ -169,25 +169,22 @@ function activate(context) {
 		showSubtitle("Typing..."); // Any text change
 	}));
 
-	// --- 14. NEW: Command-Based Triggers (Copy, Paste, Quick Fix) ---
-	context.subscriptions.push(vscode.commands.registerCommand('editor.action.clipboardCopyAction', () => {
-		showSubtitle("Copying...");
-		// Manually execute the original command
-		vscode.commands.executeCommand('default:editor.action.clipboardCopyAction');
-	}));
-	context.subscriptions.push(vscode.commands.registerCommand('editor.action.clipboardPasteAction', () => {
-		showSubtitle("Pasting...");
-		vscode.commands.executeCommand('default:editor.action.clipboardPasteAction');
-	}));
-	context.subscriptions.push(vscode.commands.registerCommand('editor.action.quickFix', () => {
-		showSubtitle("Quick Fix opened.");
-		showAchievementOnce("quickFix", "Quick Fix", "Used a Quick Fix (lightbulb).");
-		vscode.commands.executeCommand('default:editor.action.quickFix');
-	}));
-	context.subscriptions.push(vscode.commands.registerCommand('acceptSelectedSuggestion', () => {
-		showAchievementOnce("codeWhisperer", "Code Whisperer", "Accepted an autocompletion.");
-		vscode.commands.executeCommand('default:acceptSelectedSuggestion');
-	}));
+	// --- 14. Typing Subtitle (Includes Mega-Paste Detection) ---
+	vscode.workspace.onDidChangeTextDocument((event) => {
+		if (event.contentChanges.length === 0) return;
+
+		const changeText = event.contentChanges[0].text;
+
+		// --- Workaround: Mega-Paste Detection ---
+		if (changeText.length > 20) {
+			showSubtitle("Pasting...");
+			// We use return here to prevent the 'Typing...' subtitle from firing right after
+			return;
+		}
+
+		// Normal typing/backspacing detection
+		showSubtitle("Typing...");
+	});
 
 
 	// --- 15. Polling for Time, Typing, and Tabs (Reliable) ---
